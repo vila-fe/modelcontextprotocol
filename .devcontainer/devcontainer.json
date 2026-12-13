@@ -1,0 +1,30 @@
+// For format details, see https://aka.ms/devcontainer.json.
+// The repository Dockerfile builds the production HTTP server image (it only ships dist/
+// and starts the server), so the dev container uses the official TypeScript/Node image
+// instead. Node 20 matches the version used in CI (.github/workflows/test.yml).
+{
+	"name": "Perplexity MCP Server",
+	"image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bookworm",
+	"features": {
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+	"postCreateCommand": "npm ci",
+	"forwardPorts": [8080],
+	"portsAttributes": {
+		"8080": {
+			"label": "MCP HTTP server",
+			"onAutoForward": "notify"
+		}
+	},
+	"remoteEnv": {
+		"PERPLEXITY_API_KEY": "${localEnv:PERPLEXITY_API_KEY}"
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"MS-CEINTL.vscode-language-pack-es",
+				"vitest.explorer"
+			]
+		}
+	}
+}
